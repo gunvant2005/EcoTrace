@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoTrace – Your Personal Carbon Footprint Tracker</title>
+  <meta name="description" content="Understand, track, and reduce your personal carbon footprint with EcoTrace. Personalized insights, real data, offline-ready PWA." />
+  <!-- PWA / Theme -->
+  <meta name="theme-color" content="#070d14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="EcoTrace" />
+  <link rel="manifest" href="./manifest.json" />
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/index-Cy_T-Lk-.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DDynJAjI.css">
+</head>
+<body>
+
+  <!-- ── Animated Background ── -->
+  <div class="bg-canvas">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       ONBOARDING OVERLAY (shown on first visit)
+  ═══════════════════════════════════════════════════════ -->
+  <div class="onboarding-overlay hidden" id="onboardingOverlay">
+    <div class="onboarding-card glass-card">
+      <div class="ob-logo">
+        <svg width="40" height="40" viewBox="0 0 28 28" fill="none">
+          <path d="M14 3C8.477 3 4 7.477 4 13c0 3.09 1.394 5.86 3.6 7.74L14 25l6.4-4.26C22.606 18.86 24 16.09 24 13c0-5.523-4.477-10-10-10z" fill="url(#obLeafGrad)"/>
+          <path d="M14 8v10M10 12l4-4 4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="obLeafGrad" x1="4" y1="3" x2="24" y2="25" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#22d3ee"/><stop offset="1" stop-color="#16a34a"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="logo-text">EcoTrace</span>
+      </div>
+      <div class="ob-steps">
+        <span class="ob-dot active"></span>
+        <span class="ob-dot"></span>
+        <span class="ob-dot"></span>
+      </div>
+      <h2 class="ob-title" id="ob-title">Welcome to EcoTrace 🌿</h2>
+      <div class="ob-body" id="ob-body"></div>
+      <div class="ob-actions">
+        <button class="btn-primary" id="ob-next">Continue →</button>
+        <button class="ob-skip" id="ob-skip">Skip setup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Sidebar Navigation ── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M14 3C8.477 3 4 7.477 4 13c0 3.09 1.394 5.86 3.6 7.74L14 25l6.4-4.26C22.606 18.86 24 16.09 24 13c0-5.523-4.477-10-10-10z" fill="url(#leafGrad)"/>
+          <path d="M14 8v10M10 12l4-4 4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="leafGrad" x1="4" y1="3" x2="24" y2="25" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#22d3ee"/><stop offset="1" stop-color="#16a34a"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="logo-text">EcoTrace</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-page="dashboard" id="nav-dashboard">
+        <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>
+        <span class="nav-label">Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" data-page="log" id="nav-log">
+        <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>
+        <span class="nav-label">Log Activity</span>
+      </a>
+      <a href="#" class="nav-item" data-page="insights" id="nav-insights">
+        <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+        <span class="nav-label">Insights</span>
+      </a>
+      <a href="#" class="nav-item" data-page="progress" id="nav-progress">
+        <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+        <span class="nav-label">Progress</span>
+      </a>
+      <a href="#" class="nav-item" data-page="challenges" id="nav-challenges">
+        <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg></span>
+        <span class="nav-label">Challenges</span>
+      </a>
+    </nav>
+    <div class="sidebar-profile" onclick="openProfileEdit()" style="cursor:pointer" title="Click to edit profile">
+      <div class="profile-avatar" id="sidebarProfileAvatar">Y</div>
+      <div class="profile-info">
+        <div class="profile-name" id="sidebarProfileName">Loading…</div>
+        <div class="profile-level">🌿 Eco Warrior</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── Mobile Header ── -->
+  <header class="mobile-header">
+    <div class="mobile-logo">
+      <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+        <path d="M14 3C8.477 3 4 7.477 4 13c0 3.09 1.394 5.86 3.6 7.74L14 25l6.4-4.26C22.606 18.86 24 16.09 24 13c0-5.523-4.477-10-10-10z" fill="url(#leafGrad2)"/>
+        <path d="M14 8v10M10 12l4-4 4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs><linearGradient id="leafGrad2" x1="4" y1="3" x2="24" y2="25" gradientUnits="userSpaceOnUse"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#16a34a"/></linearGradient></defs>
+      </svg>
+      <span>EcoTrace</span>
+    </div>
+    <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+  </header>
+
+  <!-- ── Main Content ── -->
+  <main class="main-content">
+
+    <!-- ═══════ DASHBOARD ═══════ -->
+    <section class="page active" id="page-dashboard">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title" id="dashGreeting">Good evening 👋</h1>
+          <p class="page-subtitle">Here's your carbon footprint snapshot for today.</p>
+        </div>
+        <div class="date-badge" id="currentDate"></div>
+      </div>
+
+      <div class="dashboard-hero">
+        <!-- Score Ring -->
+        <div class="score-card glass-card">
+          <div class="score-label">Today's Carbon Score</div>
+          <div class="score-ring-wrap">
+            <svg class="score-ring" width="200" height="200" viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="82" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="16"/>
+              <circle cx="100" cy="100" r="82" fill="none" stroke="url(#ringGrad)" stroke-width="16"
+                stroke-dasharray="515" stroke-dashoffset="515" stroke-linecap="round"
+                transform="rotate(-90 100 100)" class="ring-progress" id="scoreRingProgress"/>
+              <defs>
+                <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#22d3ee"/>
+                  <stop offset="100%" stop-color="#4ade80"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="score-center">
+              <div class="score-value" id="dashScore">0.0</div>
+              <div class="score-unit">kg CO₂</div>
+              <div class="score-rating good" id="scoreRating">Loading…</div>
+            </div>
+          </div>
+          <div class="score-compare">
+            <span class="compare-icon">🎯</span>
+            <span>Goal: <strong id="goalDisplay">7 kg</strong> · Global avg 12.4 kg</span>
+          </div>
+        </div>
+
+        <!-- Category Quick Stats -->
+        <div class="quick-stats">
+          <div class="stat-card glass-card">
+            <div class="stat-icon transport">🚗</div>
+            <div class="stat-body">
+              <div class="stat-name">Transport</div>
+              <div class="stat-val" id="stat-val-transport">0.00 <span>kg CO₂</span></div>
+              <div class="stat-bar"><div class="stat-fill" id="stat-bar-transport" style="width:0%;background:linear-gradient(90deg,#f59e0b,#ef4444)"></div></div>
+            </div>
+          </div>
+          <div class="stat-card glass-card">
+            <div class="stat-icon food">🥦</div>
+            <div class="stat-body">
+              <div class="stat-name">Food</div>
+              <div class="stat-val" id="stat-val-food">0.00 <span>kg CO₂</span></div>
+              <div class="stat-bar"><div class="stat-fill" id="stat-bar-food" style="width:0%;background:linear-gradient(90deg,#f59e0b,#ef4444)"></div></div>
+            </div>
+          </div>
+          <div class="stat-card glass-card">
+            <div class="stat-icon energy">⚡</div>
+            <div class="stat-body">
+              <div class="stat-name">Home Energy</div>
+              <div class="stat-val" id="stat-val-energy">0.00 <span>kg CO₂</span></div>
+              <div class="stat-bar"><div class="stat-fill" id="stat-bar-energy" style="width:0%;background:linear-gradient(90deg,#22d3ee,#16a34a)"></div></div>
+            </div>
+          </div>
+          <div class="stat-card glass-card">
+            <div class="stat-icon shopping">🛍️</div>
+            <div class="stat-body">
+              <div class="stat-name">Shopping</div>
+              <div class="stat-val" id="stat-val-shopping">0.00 <span>kg CO₂</span></div>
+              <div class="stat-bar"><div class="stat-fill" id="stat-bar-shopping" style="width:0%;background:linear-gradient(90deg,#818cf8,#22d3ee)"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weekly trend + Tip -->
+      <div class="dashboard-row">
+        <div class="glass-card trend-card">
+          <div class="card-header">
+            <h2 class="card-title">Weekly Trend</h2>
+            <span class="trend-badge down" id="weeklyTrendBadge">Calculating…</span>
+          </div>
+          <div class="mini-chart-wrap">
+            <canvas id="weeklyChart" width="600" height="140"></canvas>
+          </div>
+        </div>
+        <div class="glass-card tips-preview-card">
+          <div class="card-header">
+            <h2 class="card-title">💡 Top Tip Today</h2>
+          </div>
+          <div class="tip-highlight">
+            <div class="tip-emoji">🚲</div>
+            <p class="tip-text">Replace short car trips with cycling. It's one of the single highest-impact changes — and free!</p>
+            <button class="btn-small" onclick="navigateTo('insights')">See all insights →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Streak + Badges + Trees -->
+      <div class="dashboard-row">
+        <div class="glass-card streak-card">
+          <div class="streak-flame">🔥</div>
+          <div class="streak-info">
+            <div class="streak-count" id="streakCount">0</div>
+            <div class="streak-label">Day Streak</div>
+          </div>
+          <div class="streak-msg">Log daily to build your streak!</div>
+        </div>
+        <div class="glass-card badge-card">
+          <div class="card-header"><h2 class="card-title">Your Badges</h2></div>
+          <div class="badge-list" id="dashBadgeList"><!-- rendered by JS --></div>
+        </div>
+        <div class="glass-card offset-card">
+          <div class="card-header"><h2 class="card-title">Trees Equivalent</h2></div>
+          <div class="trees-wrap">
+            <div class="trees-visual" id="treesVisual">🌳</div>
+            <div class="trees-info">
+              <div class="trees-count" id="treesCount">0</div>
+              <div class="trees-label">trees worth of CO₂ this month</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ LOG ACTIVITY ═══════ -->
+    <section class="page" id="page-log">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Log Activity</h1>
+          <p class="page-subtitle">Record daily activities to track your real carbon footprint.</p>
+        </div>
+      </div>
+
+      <div class="log-categories">
+        <button class="cat-btn active" data-cat="transport">🚗 Transport</button>
+        <button class="cat-btn" data-cat="food">🥦 Food</button>
+        <button class="cat-btn" data-cat="energy">⚡ Energy</button>
+        <button class="cat-btn" data-cat="shopping">🛍️ Shopping</button>
+        <button class="cat-btn" data-cat="other">♻️ Other</button>
+      </div>
+
+      <div class="log-content">
+        <!-- Transport Panel -->
+        <div class="log-panel active" id="panel-transport">
+          <h2 class="panel-title">🚗 Transport Activities</h2>
+          <div class="activity-grid">
+            <div class="activity-card" data-activity="car-petrol"><div class="activity-icon">🚗</div><div class="activity-name">Petrol Car</div><div class="activity-factor">0.21 kg CO₂/km</div></div>
+            <div class="activity-card" data-activity="car-diesel"><div class="activity-icon">🚙</div><div class="activity-name">Diesel Car</div><div class="activity-factor">0.17 kg CO₂/km</div></div>
+            <div class="activity-card" data-activity="ev"><div class="activity-icon">⚡🚗</div><div class="activity-name">Electric Car</div><div class="activity-factor">0.05 kg CO₂/km</div></div>
+            <div class="activity-card" data-activity="bus"><div class="activity-icon">🚌</div><div class="activity-name">Bus</div><div class="activity-factor">0.089 kg CO₂/km</div></div>
+            <div class="activity-card" data-activity="train"><div class="activity-icon">🚆</div><div class="activity-name">Train</div><div class="activity-factor">0.041 kg CO₂/km</div></div>
+            <div class="activity-card" data-activity="flight-short"><div class="activity-icon">✈️</div><div class="activity-name">Short Flight</div><div class="activity-factor">0.255 kg CO₂/km</div></div>
+            <div class="activity-card" data-activity="bike"><div class="activity-icon">🚲</div><div class="activity-name">Cycling</div><div class="activity-factor">0 kg CO₂ 🌿</div></div>
+            <div class="activity-card" data-activity="walk"><div class="activity-icon">🚶</div><div class="activity-name">Walking</div><div class="activity-factor">0 kg CO₂ 🌿</div></div>
+          </div>
+        </div>
+        <!-- Food Panel -->
+        <div class="log-panel" id="panel-food">
+          <h2 class="panel-title">🥦 Food Activities</h2>
+          <div class="activity-grid">
+            <div class="activity-card" data-activity="beef"><div class="activity-icon">🥩</div><div class="activity-name">Beef</div><div class="activity-factor">27 kg CO₂/kg food</div></div>
+            <div class="activity-card" data-activity="pork"><div class="activity-icon">🥓</div><div class="activity-name">Pork</div><div class="activity-factor">12 kg CO₂/kg food</div></div>
+            <div class="activity-card" data-activity="chicken"><div class="activity-icon">🍗</div><div class="activity-name">Chicken</div><div class="activity-factor">6.9 kg CO₂/kg food</div></div>
+            <div class="activity-card" data-activity="fish"><div class="activity-icon">🐟</div><div class="activity-name">Fish</div><div class="activity-factor">3.0 kg CO₂/kg food</div></div>
+            <div class="activity-card" data-activity="dairy"><div class="activity-icon">🧀</div><div class="activity-name">Dairy</div><div class="activity-factor">3.2 kg CO₂/kg food</div></div>
+            <div class="activity-card" data-activity="vegetables"><div class="activity-icon">🥦</div><div class="activity-name">Vegetables</div><div class="activity-factor">2.0 kg CO₂/kg food</div></div>
+            <div class="activity-card" data-activity="plant-protein"><div class="activity-icon">🫘</div><div class="activity-name">Plant Protein</div><div class="activity-factor">0.9 kg CO₂/kg food</div></div>
+            <div class="activity-card" data-activity="food-waste"><div class="activity-icon">🗑️</div><div class="activity-name">Food Waste</div><div class="activity-factor">2.5 kg CO₂/kg waste</div></div>
+          </div>
+        </div>
+        <!-- Energy Panel -->
+        <div class="log-panel" id="panel-energy">
+          <h2 class="panel-title">⚡ Home Energy</h2>
+          <div class="activity-grid">
+            <div class="activity-card" data-activity="electricity"><div class="activity-icon">💡</div><div class="activity-name">Electricity</div><div class="activity-factor">0.233 kg CO₂/kWh</div></div>
+            <div class="activity-card" data-activity="natural-gas"><div class="activity-icon">🔥</div><div class="activity-name">Natural Gas</div><div class="activity-factor">0.203 kg CO₂/kWh</div></div>
+            <div class="activity-card" data-activity="heating-oil"><div class="activity-icon">🛢️</div><div class="activity-name">Heating Oil</div><div class="activity-factor">0.247 kg CO₂/litre</div></div>
+            <div class="activity-card" data-activity="solar"><div class="activity-icon">☀️</div><div class="activity-name">Solar Power</div><div class="activity-factor">0 kg CO₂ 🌿</div></div>
+            <div class="activity-card" data-activity="ac"><div class="activity-icon">❄️</div><div class="activity-name">Air Conditioning</div><div class="activity-factor">0.5 kg CO₂/hr</div></div>
+            <div class="activity-card" data-activity="hot-shower"><div class="activity-icon">🚿</div><div class="activity-name">Hot Shower (10min)</div><div class="activity-factor">0.6 kg CO₂/session</div></div>
+          </div>
+        </div>
+        <!-- Shopping Panel -->
+        <div class="log-panel" id="panel-shopping">
+          <h2 class="panel-title">🛍️ Shopping & Consumption</h2>
+          <div class="activity-grid">
+            <div class="activity-card" data-activity="new-clothes"><div class="activity-icon">👕</div><div class="activity-name">New Clothing</div><div class="activity-factor">33 kg CO₂/item</div></div>
+            <div class="activity-card" data-activity="electronics"><div class="activity-icon">📱</div><div class="activity-name">Electronics</div><div class="activity-factor">70 kg CO₂/item</div></div>
+            <div class="activity-card" data-activity="secondhand"><div class="activity-icon">♻️</div><div class="activity-name">Second-hand</div><div class="activity-factor">2 kg CO₂/item 🌿</div></div>
+            <div class="activity-card" data-activity="online-delivery"><div class="activity-icon">📦</div><div class="activity-name">Online Delivery</div><div class="activity-factor">0.5 kg CO₂/package</div></div>
+          </div>
+        </div>
+        <!-- Other Panel -->
+        <div class="log-panel" id="panel-other">
+          <h2 class="panel-title">♻️ Other Activities</h2>
+          <div class="activity-grid">
+            <div class="activity-card" data-activity="recycling"><div class="activity-icon">♻️</div><div class="activity-name">Recycling</div><div class="activity-factor">-0.5 kg CO₂/kg 🌿</div></div>
+            <div class="activity-card" data-activity="composting"><div class="activity-icon">🌱</div><div class="activity-name">Composting</div><div class="activity-factor">-0.3 kg CO₂/kg 🌿</div></div>
+            <div class="activity-card" data-activity="tree-plant"><div class="activity-icon">🌳</div><div class="activity-name">Plant a Tree</div><div class="activity-factor">-21 kg CO₂/year 🌿</div></div>
+            <div class="activity-card" data-activity="streaming"><div class="activity-icon">📺</div><div class="activity-name">Video Streaming</div><div class="activity-factor">0.036 kg CO₂/hr</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Log Form Overlay -->
+      <div class="log-form-overlay hidden" id="logFormOverlay">
+        <div class="log-form-card glass-card">
+          <button class="close-btn" id="closeLogForm">✕</button>
+          <div class="log-form-icon" id="logFormIcon">🚗</div>
+          <h3 class="log-form-title" id="logFormTitle">Activity</h3>
+          <p class="log-form-factor" id="logFormFactor">0.21 kg CO₂ per km</p>
+          <div class="form-group">
+            <label for="logAmount">Amount (<span id="logUnitLabel">km</span>)</label>
+            <input type="number" id="logAmount" min="0" step="0.01" placeholder="e.g. 15" />
+          </div>
+          <div class="form-group">
+            <label for="logNote">Note (optional)</label>
+            <input type="text" id="logNote" placeholder="e.g. commute to work" maxlength="60" />
+          </div>
+          <div class="log-form-preview">
+            <span>Estimated emissions:</span>
+            <strong id="emissionsPreview">0.000 kg CO₂</strong>
+          </div>
+          <button class="btn-primary" id="submitLogEntry">Add to Today's Log</button>
+        </div>
+      </div>
+
+      <!-- Today's Log -->
+      <div class="todays-log">
+        <div class="glass-card">
+          <div class="card-header">
+            <h2 class="card-title">Today's Entries</h2>
+            <div style="display:flex;gap:8px;align-items:center">
+              <span class="log-total-badge">Total: <strong id="logTotalBadge">0.000 kg CO₂</strong></span>
+              <button class="btn-small danger-btn" id="clearTodayBtn" title="Clear today's log">🗑️ Clear</button>
+            </div>
+          </div>
+          <!-- Goal progress bar -->
+          <div class="log-goal-wrap">
+            <div class="log-goal-bar-bg">
+              <div class="log-goal-bar-fill" id="logGoalBar" style="width:0%"></div>
+            </div>
+            <div class="log-goal-label" id="logGoalLabel">0 / 7 kg goal (0%)</div>
+          </div>
+          <div class="log-entries" id="logEntries">
+            <div class="log-empty">
+              <div class="log-empty-icon">📋</div>
+              <div class="log-empty-text">No entries yet today.<br>Click an activity above to get started!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ INSIGHTS ═══════ -->
+    <section class="page" id="page-insights">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Personalized Insights</h1>
+          <p class="page-subtitle">Recommendations tailored to your actual emission patterns.</p>
+        </div>
+      </div>
+      <div class="insights-grid" id="insightsGrid"></div>
+      <div class="glass-card impact-calculator">
+        <h2 class="card-title">🧮 Impact Calculator</h2>
+        <p class="card-subtitle">See how small daily changes add up over a year.</p>
+        <div class="calc-grid">
+          <div class="calc-item">
+            <label>🚗 Drive less (km/day saved)</label>
+            <input type="range" min="0" max="50" value="10" id="calcDrive" />
+            <span class="calc-val" id="calcDriveVal">10 km/day</span>
+            <div class="calc-saving" id="calcDriveSave">Save ~766 kg CO₂/year</div>
+          </div>
+          <div class="calc-item">
+            <label>🥩 Reduce meat meals per week</label>
+            <input type="range" min="0" max="21" value="3" id="calcMeat" />
+            <span class="calc-val" id="calcMeatVal">3 meals/week</span>
+            <div class="calc-saving" id="calcMeatSave">Save ~421 kg CO₂/year</div>
+          </div>
+          <div class="calc-item">
+            <label>💡 Reduce home energy (kWh/day)</label>
+            <input type="range" min="0" max="20" value="5" id="calcEnergy" />
+            <span class="calc-val" id="calcEnergyVal">5 kWh/day</span>
+            <div class="calc-saving" id="calcEnergySave">Save ~425 kg CO₂/year</div>
+          </div>
+        </div>
+        <div class="calc-total glass-inner">
+          <div class="calc-total-label">Total Annual Savings</div>
+          <div class="calc-total-val" id="calcTotalSave">1,612 kg CO₂/year</div>
+          <div class="calc-total-equiv" id="calcTotalEquiv">≈ 77 trees worth of CO₂ absorbed</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ PROGRESS ═══════ -->
+    <section class="page" id="page-progress">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Your Progress</h1>
+          <p class="page-subtitle">Real charts from your actual logged data.</p>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <button class="btn-small" onclick="exportCSV()" title="Export all data">📥 Export CSV</button>
+          <div class="period-toggle">
+            <button class="period-btn active" data-period="week" id="periodWeek">Week</button>
+            <button class="period-btn" data-period="month" id="periodMonth">Month</button>
+          </div>
+        </div>
+      </div>
+      <div class="progress-stats-row">
+        <div class="glass-card progress-stat"><div class="pstat-icon">📉</div><div class="pstat-val" id="progressReduction">—</div><div class="pstat-label">vs last week</div></div>
+        <div class="glass-card progress-stat"><div class="pstat-icon">🌍</div><div class="pstat-val" id="progressAvgDay">—</div><div class="pstat-label">Avg CO₂ per day</div></div>
+        <div class="glass-card progress-stat"><div class="pstat-icon">🌿</div><div class="pstat-val" id="progressSaved">—</div><div class="pstat-label">Saved vs global avg</div></div>
+        <div class="glass-card progress-stat"><div class="pstat-icon">🔥</div><div class="pstat-val" id="progressStreak">—</div><div class="pstat-label">Current streak</div></div>
+      </div>
+      <div class="glass-card chart-card">
+        <div class="card-header">
+          <h2 class="card-title">Emissions Over Time</h2>
+          <div class="chart-legend">
+            <span class="legend-dot" style="background:#22d3ee"></span> You
+            <span class="legend-dot" style="background:rgba(245,158,11,0.6)"></span> Your Goal
+            <span class="legend-dot" style="background:rgba(255,255,255,0.2)"></span> Global Avg
+          </div>
+        </div>
+        <canvas id="progressChart" height="220"></canvas>
+      </div>
+      <div class="glass-card chart-card">
+        <div class="card-header"><h2 class="card-title">Breakdown by Category</h2><span style="font-size:0.8rem;color:var(--text-secondary)">Today's log</span></div>
+        <div class="donut-wrap">
+          <canvas id="donutChart" width="200" height="200"></canvas>
+          <div class="donut-legend" id="donutLegend"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ CHALLENGES ═══════ -->
+    <section class="page" id="page-challenges">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Eco Challenges</h1>
+          <p class="page-subtitle">Take on weekly missions to accelerate your impact.</p>
+        </div>
+      </div>
+      <div class="active-challenge-banner glass-card" id="activeChallengeWrap">
+        <div class="active-challenge-content">
+          <div class="challenge-week-badge">Active Challenge</div>
+          <h2 class="active-challenge-title" id="activeChallengeTitle">Loading…</h2>
+          <p class="active-challenge-desc" id="activeChallengeDesc"></p>
+          <div class="challenge-progress-bar"><div class="challenge-progress-fill" id="activeChallengeProgress" style="width:0%"></div></div>
+          <div class="challenge-meta">
+            <span id="activeChallengeDays">0 of 7 days completed</span>
+            <span id="activeChallengeReward"></span>
+          </div>
+        </div>
+        <div class="active-challenge-icon">🥦</div>
+      </div>
+      <div class="challenges-grid" id="challengesGrid"></div>
+      <div class="glass-card leaderboard-card">
+        <div class="card-header"><h2 class="card-title">🏆 Community Leaderboard</h2><span style="font-size:0.78rem;color:var(--text-secondary)">7-day average</span></div>
+        <div class="leaderboard-list" id="leaderboardList"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Module entry point (Vite processes this) -->
+</body>
+</html>
